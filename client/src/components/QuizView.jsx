@@ -82,7 +82,7 @@ export default function QuizView({ quiz }) {
           )}
           <button
             onClick={restartAll}
-            className="rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-ink dark:hover:border-paper-bg transition-colors"
+            className="rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-accent transition-colors"
           >
             Restart quiz
           </button>

@@ -31,7 +31,7 @@ export default function SummaryView({ title, summary }) {
       transition={{ duration: 0.3 }}
       className="max-w-md mx-auto"
     >
-      <div className="rounded-lg border border-paper-border dark:border-board-border bg-paper-surface dark:bg-board-surface p-6">
+      <div className="rounded-lg border-l-4 border-l-accent border border-paper-border dark:border-board-border bg-paper-surface dark:bg-board-surface p-6">
         <p className="font-display text-lg font-medium text-ink dark:text-paper-bg mb-2">{title}</p>
         <p className="text-sm leading-relaxed text-ink/80 dark:text-paper-bg/80">{summary}</p>
       </div>
@@ -39,14 +39,14 @@ export default function SummaryView({ title, summary }) {
       <div className="mt-4 flex gap-3">
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-ink dark:hover:border-paper-bg transition"
+          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-accent transition"
         >
-          {copied ? <Check className="w-3.5 h-3.5 text-ink dark:text-paper-bg" /> : <Copy className="w-3.5 h-3.5" />}
+          {copied ? <Check className="w-3.5 h-3.5 text-status-mastered" /> : <Copy className="w-3.5 h-3.5" />}
           {copied ? 'Copied' : 'Copy'}
         </button>
         <button
           onClick={handleDownload}
-          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-ink dark:hover:border-paper-bg transition"
+          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-accent transition"
         >
           <Download className="w-3.5 h-3.5" /> Download
         </button>

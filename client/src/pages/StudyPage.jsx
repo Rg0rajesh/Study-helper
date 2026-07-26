@@ -37,7 +37,7 @@ export default function StudyPage({ studySet }) {
           Refreshing this page clears the in-memory set. Generate a new one to continue.
         </p>
         <Link
-          to="/"
+          to="/generate"
           className="mt-5 inline-block rounded-md btn-solid px-4 py-2 text-sm font-medium hover:opacity-85 transition-opacity"
         >
           Generate a study set
@@ -61,14 +61,14 @@ export default function StudyPage({ studySet }) {
 
       <div className="flex items-center justify-center gap-4 mb-1">
         <Link
-          to="/"
-          className="flex items-center gap-1 text-xs text-ink/40 dark:text-paper-bg/40 hover:text-ink dark:hover:text-paper-bg transition-colors"
+          to="/generate"
+          className="flex items-center gap-1 text-xs text-ink/40 dark:text-paper-bg/40 hover:text-accent transition-colors"
         >
           <RotateCcw className="w-3 h-3" /> New study set
         </Link>
         <button
           onClick={exportJson}
-          className="flex items-center gap-1 text-xs text-ink/40 dark:text-paper-bg/40 hover:text-ink dark:hover:text-paper-bg transition-colors"
+          className="flex items-center gap-1 text-xs text-ink/40 dark:text-paper-bg/40 hover:text-accent transition-colors"
         >
           <FileJson className="w-3 h-3" /> Export JSON
         </button>

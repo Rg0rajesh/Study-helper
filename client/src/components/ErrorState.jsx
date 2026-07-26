@@ -13,7 +13,7 @@ const COPY_BY_CODE = {
   },
   TIMEOUT: {
     title: 'That took too long',
-    body: "The model didn't respond in time. This usually clears up on retry.",
+    body: 'The model didn\'t respond in time. This usually clears up on retry.',
     showRetry: true,
   },
   NETWORK_ERROR: {
@@ -23,7 +23,7 @@ const COPY_BY_CODE = {
   },
   MALFORMED_RESPONSE: {
     title: "The model's output didn't hold up",
-    body: "Gemini returned something we couldn't parse, even after asking it to fix itself. Try rephrasing your notes.",
+    body: 'Gemini returned something we couldn\'t parse, even after asking it to fix itself. Try rephrasing your notes.',
     showRetry: true,
   },
   UPSTREAM_ERROR: {
@@ -33,7 +33,7 @@ const COPY_BY_CODE = {
   },
   CONFIG_ERROR: {
     title: 'Server is missing an API key',
-    body: "GEMINI_API_KEY isn't set. Add it to server/.env and restart the server.",
+    body: 'GEMINI_API_KEY isn\'t set. Add it to server/.env and restart the server.',
     showRetry: false,
   },
   SERVER_ERROR: {
@@ -48,8 +48,8 @@ export default function ErrorState({ code, onRetry, onEdit }) {
 
   return (
     <div className="flex flex-col items-center text-center py-16 px-6">
-      <div className="w-10 h-10 rounded-full border border-ink/20 dark:border-paper-bg/20 flex items-center justify-center">
-        <TriangleAlert className="w-5 h-5 text-ink dark:text-paper-bg" />
+      <div className="w-10 h-10 rounded-full bg-accent2/15 flex items-center justify-center">
+        <TriangleAlert className="w-5 h-5 text-accent2" />
       </div>
       <p className="mt-4 font-display text-lg font-medium text-ink dark:text-paper-bg">{copy.title}</p>
       <p className="mt-1 max-w-sm text-sm text-ink/60 dark:text-paper-bg/60">{copy.body}</p>
@@ -64,7 +64,7 @@ export default function ErrorState({ code, onRetry, onEdit }) {
         )}
         <button
           onClick={onEdit}
-          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-ink dark:hover:border-paper-bg transition-colors"
+          className="flex items-center gap-1.5 rounded-md border border-paper-border dark:border-board-border px-4 py-2 text-sm text-ink dark:text-paper-bg hover:border-accent transition-colors"
         >
           <Pencil className="w-3.5 h-3.5" /> Edit notes
         </button>

@@ -10,7 +10,7 @@ export default function Tabs({ tabs, active, onChange }) {
             onClick={() => onChange(tab.id)}
             className={`relative z-10 px-4 py-1.5 text-sm rounded-full transition-colors ${
               active === tab.id
-                ? 'text-paper-bg dark:text-ink'
+                ? 'text-white'
                 : 'text-ink/50 dark:text-paper-bg/50 hover:text-ink dark:hover:text-paper-bg'
             }`}
           >
@@ -18,7 +18,7 @@ export default function Tabs({ tabs, active, onChange }) {
             {active === tab.id && (
               <motion.div
                 layoutId="tab-pill"
-                className="absolute inset-0 -z-10 rounded-full bg-ink dark:bg-paper-bg"
+                className="absolute inset-0 -z-10 rounded-full bg-accent"
                 transition={{ type: 'spring', stiffness: 500, damping: 35 }}
               />
             )}

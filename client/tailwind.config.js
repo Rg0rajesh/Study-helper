@@ -15,16 +15,18 @@ export default {
           border: '#E5E5E5',
         },
         ink: '#0A0A0A',
+        accent: '#5B4FE9',
+        accent2: '#EA6C4D',
         card: {
-          1: '#4F46E5',
+          1: '#5B4FE9',
           2: '#0D9488',
-          3: '#D97706',
-          4: '#E11D48',
+          3: '#EA6C4D',
+          4: '#2563A6',
         },
         status: {
-          new: '#6B7280',
+          new: '#6366F1',
           reviewing: '#F59E0B',
-          mastered: '#10B981',
+          mastered: '#0D9488',
         },
       },
       fontFamily: {

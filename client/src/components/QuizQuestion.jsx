@@ -20,11 +20,11 @@ export default function QuizQuestion({ question, options, correctAnswer, selecte
           const isCorrect = option === correctAnswer;
           const showFeedback = selected != null;
 
-          let classes = 'border-paper-border dark:border-board-border hover:border-ink dark:hover:border-paper-bg text-ink dark:text-paper-bg';
+          let classes = 'border-paper-border dark:border-board-border hover:border-accent text-ink dark:text-paper-bg';
           if (showFeedback && isCorrect) {
-            classes = 'border-ink dark:border-paper-bg bg-ink dark:bg-paper-bg text-paper-bg dark:text-ink';
+            classes = 'border-status-mastered bg-status-mastered text-white';
           } else if (showFeedback && isSelected && !isCorrect) {
-            classes = 'border-dashed border-ink/50 dark:border-paper-bg/50 text-ink/50 dark:text-paper-bg/50 line-through';
+            classes = 'border-dashed border-accent2 text-accent2 line-through';
           } else if (showFeedback) {
             classes = 'border-paper-border dark:border-board-border text-ink/30 dark:text-paper-bg/30';
           }

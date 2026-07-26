@@ -11,7 +11,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/api', generateRoutes);
 app.use(errorHandler);
 
-const port = process.env.PORT || 5001;
+const port = process.env.PORT || 5000;
 app.listen(port, () => {
   const mode = process.env.USE_MOCK === 'true' || !process.env.GEMINI_API_KEY ? 'mock' : 'live';
   console.log(`Study Assistant API listening on :${port} (${mode} mode)`);

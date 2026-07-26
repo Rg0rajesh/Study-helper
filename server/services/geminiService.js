@@ -8,22 +8,23 @@ export class AIResponseError extends Error {
   }
 }
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const REQUEST_TIMEOUT_MS = 25000;
 
 const SYSTEM_INSTRUCTIONS = `You are a study material generator. Given raw notes or a topic, produce exactly:
-- 8 flashcards (question + answer)
+- 8 flashcards (question + answer + one representative emoji)
 - 5 multiple-choice quiz questions (4 options each, one correctAnswer that exactly matches one of the options)
 - 1 short summary (2-3 sentences)
 
 Rules:
 - Every answer, option, and summary sentence must be 20 words or fewer.
+- The emoji should visually represent the flashcard's concept (e.g. 🧬 for genetics, ⚛️ for physics). Pick one emoji only, no combos.
 - Base everything on the provided notes. If the notes are thin, use general knowledge of the topic to fill gaps sensibly.
 - Return ONLY raw JSON matching this exact shape, no markdown fences, no commentary:
-{"title":"","summary":"","flashcards":[{"question":"","answer":""}],"quiz":[{"question":"","options":["","","",""],"correctAnswer":""}]}`;
+{"title":"","summary":"","flashcards":[{"question":"","answer":"","emoji":""}],"quiz":[{"question":"","options":["","","",""],"correctAnswer":""}]}`;
 
-function buildRepairPrompt(brokenOutput, validationIssue) {
+function buildRepairPrompt(notesText, brokenOutput, validationIssue) {
   return `The following output was supposed to be valid JSON matching a specific schema but it failed validation.
 
 Validation problem: ${validationIssue}
@@ -31,8 +32,11 @@ Validation problem: ${validationIssue}
 Broken output:
 ${brokenOutput}
 
+Remember, this all needs to be based on the original notes below — don't invent unrelated content while fixing the schema:
+${notesText}
+
 Return ONLY the corrected JSON, matching this exact shape, no markdown fences, no commentary:
-{"title":"","summary":"","flashcards":[{"question":"","answer":""}],"quiz":[{"question":"","options":["","","",""],"correctAnswer":""}]}`;
+{"title":"","summary":"","flashcards":[{"question":"","answer":"","emoji":""}],"quiz":[{"question":"","options":["","","",""],"correctAnswer":""}]}`;
 }
 
 async function callGeminiRaw(promptText, externalSignal) {
@@ -105,6 +109,7 @@ function extractJson(rawText) {
 export async function generateStudySet(notesText, { signal } = {}) {
   const userPrompt = `${SYSTEM_INSTRUCTIONS}\n\nNotes:\n${notesText}`;
   const rawText = await callGeminiRaw(userPrompt, signal);
+  console.log('--- NOTES SENT ---\n', notesText, '\n--- RAW GEMINI RESPONSE ---\n', rawText);
 
   const parsed = extractJson(rawText);
   const firstAttempt = parsed ? studySetSchema.safeParse(parsed) : { success: false, error: { message: 'not valid JSON' } };
@@ -114,7 +119,7 @@ export async function generateStudySet(notesText, { signal } = {}) {
   // One repair pass: hand the broken output back to the model with the specific
   // validation failure and ask it to fix its own mistake.
   const issue = parsed ? firstAttempt.error.issues?.[0]?.message ?? 'schema mismatch' : 'response was not valid JSON';
-  const repairText = await callGeminiRaw(buildRepairPrompt(rawText.slice(0, 4000), issue), signal);
+  const repairText = await callGeminiRaw(buildRepairPrompt(notesText, rawText.slice(0, 4000), issue), signal);
   const repaired = extractJson(repairText);
   const secondAttempt = repaired ? studySetSchema.safeParse(repaired) : { success: false };
 

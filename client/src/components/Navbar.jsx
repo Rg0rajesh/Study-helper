@@ -23,13 +23,15 @@ export default function Navbar() {
   return (
     <header className="border-b border-paper-border dark:border-board-border">
       <div className="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 text-ink dark:text-paper-bg">
-          <NotebookPen className="w-5 h-5 text-ink dark:text-paper-bg" strokeWidth={1.75} />
-          <span className="font-display text-lg tracking-tight">Study Assistant</span>
+        <Link to="/" className="flex items-center gap-2.5 text-ink dark:text-paper-bg">
+          <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+            <NotebookPen className="w-4 h-4 text-white" strokeWidth={1.75} />
+          </span>
+          <span className="font-display text-lg tracking-tight">ChaduvuMate</span>
         </Link>
         <button
           onClick={toggleTheme}
-          className="flex items-center gap-1.5 text-sm text-ink/70 dark:text-paper-bg/70 hover:text-ink dark:hover:text-paper-bg transition-colors"
+          className="flex items-center gap-1.5 text-sm text-ink/70 dark:text-paper-bg/70 hover:text-accent transition-colors"
           aria-label="Toggle theme"
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -48,7 +50,7 @@ export default function Navbar() {
         </button>
         <button
           onClick={() => setShortcutsOpen(true)}
-          className="ml-3 text-ink/40 dark:text-paper-bg/40 hover:text-ink dark:hover:text-paper-bg transition-colors"
+          className="ml-3 text-ink/40 dark:text-paper-bg/40 hover:text-accent transition-colors"
           aria-label="Keyboard shortcuts"
         >
           <Keyboard className="w-4 h-4" />

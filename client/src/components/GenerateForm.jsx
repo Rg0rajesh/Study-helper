@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 
-const MIN_LENGTH = 3;
+const MIN_LENGTH = 20;
 const MAX_LENGTH = 6000;
 
 export default function GenerateForm({ text, onTextChange, onSubmit, disabled }) {
@@ -21,7 +21,7 @@ export default function GenerateForm({ text, onTextChange, onSubmit, disabled })
         Paste your notes, or name a topic
       </label>
       <p className="text-sm text-ink/60 dark:text-paper-bg/60 mb-4">
-        A paragraph of class notes, a chapter summary, or just a topic like &ldquo;the Krebs cycle&rdquo; all work.
+        A paragraph of class notes, a chapter summary, or just a topic like "the Krebs cycle" all work.
       </p>
 
       <textarea
@@ -30,14 +30,14 @@ export default function GenerateForm({ text, onTextChange, onSubmit, disabled })
         onChange={(e) => onTextChange(e.target.value)}
         rows={9}
         placeholder="e.g. Photosynthesis converts light energy into chemical energy stored in glucose. It happens in the chloroplasts..."
-        className="w-full resize-none rounded-lg border border-paper-border dark:border-board-border bg-paper-surface dark:bg-board-surface px-4 py-3 text-ink dark:text-paper-bg placeholder:text-ink/30 dark:placeholder:text-paper-bg/30 focus:outline-none focus:ring-2 focus:ring-ink/40 dark:focus:ring-paper-bg/40"
+        className="w-full resize-none rounded-lg border border-paper-border dark:border-board-border bg-paper-surface dark:bg-board-surface px-4 py-3 text-ink dark:text-paper-bg placeholder:text-ink/30 dark:placeholder:text-paper-bg/30 focus:outline-none focus:ring-2 focus:ring-accent/40"
       />
 
       <div className="mt-2 flex items-center justify-between text-xs">
-        <span className={tooShort ? 'font-medium underline decoration-dashed text-ink dark:text-paper-bg' : 'text-ink/40 dark:text-paper-bg/40'}>
+        <span className={tooShort ? 'font-medium text-accent2' : 'text-ink/40 dark:text-paper-bg/40'}>
           {tooShort ? `${MIN_LENGTH - trimmedLength} more characters needed` : ' '}
         </span>
-        <span className={`font-mono ${tooLong ? 'font-semibold underline decoration-dashed text-ink dark:text-paper-bg' : 'text-ink/40 dark:text-paper-bg/40'}`}>
+        <span className={`font-mono ${tooLong ? 'font-semibold text-accent2' : 'text-ink/40 dark:text-paper-bg/40'}`}>
           {text.length} / {MAX_LENGTH}
         </span>
       </div>
@@ -47,7 +47,7 @@ export default function GenerateForm({ text, onTextChange, onSubmit, disabled })
         disabled={!canSubmit}
         whileHover={canSubmit ? { scale: 1.01 } : {}}
         whileTap={canSubmit ? { scale: 0.98 } : {}}
-        className="mt-5 flex items-center gap-2 rounded-md btn-solid px-5 py-2.5 text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-85 transition-opacity"
+        className="mt-5 flex items-center gap-2 rounded-md btn-gradient px-5 py-2.5 text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-opacity shadow-md shadow-accent/20"
       >
         <Sparkles className="w-4 h-4" />
         Generate study set

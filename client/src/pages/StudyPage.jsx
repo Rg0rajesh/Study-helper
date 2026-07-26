@@ -47,7 +47,7 @@ export default function StudyPage({ studySet }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-5 py-10">
+    <div className="max-w-2xl mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10">
       <motion.div
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}

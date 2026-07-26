@@ -18,7 +18,7 @@ export default function GeneratePage({ onGenerated }) {
   }, [status, studySet, onGenerated, navigate]);
 
   return (
-    <div className="max-w-lg mx-auto px-5 py-16">
+    <div className="max-w-lg mx-auto px-5 sm:px-8 py-12 sm:py-16">
       {status === 'loading' && <LoadingState isSlow={isSlow} />}
       {status === 'error' && <ErrorState code={error?.code} onRetry={retry} onEdit={reset} />}
       {(status === 'idle') && (

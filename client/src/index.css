@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer components {
+  /* Monochrome primary action: solid ink on paper, solid paper on ink — inverts with theme. */
+  .btn-solid {
+    @apply bg-ink text-paper-bg dark:bg-paper-bg dark:text-ink;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(120, 120, 120, 0.08) 25%, rgba(120, 120, 120, 0.16) 37%, rgba(120, 120, 120, 0.08) 63%);
+  background-size: 800px 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

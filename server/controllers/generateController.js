@@ -1,6 +1,13 @@
 import { generateRequestSchema } from '../validators/schema.js';
-import { generateStudySet, AIResponseError } from '../services/geminiService.js';
+import { generateStudySet as generateWithGemini } from '../services/geminiService.js';
+import { generateStudySet as generateWithGroq } from '../services/groqService.js';
+import { generateStudySet as generateWithOllama } from '../services/ollamaService.js';
 import { generateMockStudySet } from '../services/mockService.js';
+import { AIResponseError } from '../services/aiErrors.js';
+
+const PROVIDERS = { gemini: generateWithGemini, groq: generateWithGroq, ollama: generateWithOllama };
+// Ollama has no API key — null here means "no key required, just try it".
+const KEY_ENV_BY_PROVIDER = { gemini: 'GEMINI_API_KEY', groq: 'GROQ_API_KEY', ollama: null };
 
 const STATUS_BY_CODE = {
   VALIDATION_ERROR: 400,
@@ -21,7 +28,14 @@ export async function generate(req, res) {
     });
   }
 
-  const useMock = process.env.USE_MOCK === 'true' || !process.env.GEMINI_API_KEY;
+  // AI_PROVIDER picks which real provider to use when not in mock mode. Defaults to gemini
+  // so existing setups don't need to change anything to keep working.
+  const providerName = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
+  const provider = PROVIDERS[providerName] ?? PROVIDERS.gemini;
+  const keyEnvVar = KEY_ENV_BY_PROVIDER[providerName];
+  const hasProviderKey = keyEnvVar === null ? true : !!process.env[keyEnvVar ?? 'GEMINI_API_KEY'];
+  const useMock = process.env.USE_MOCK === 'true' || !hasProviderKey;
+
   const scenario = req.get('x-mock-scenario');
   const controller = new AbortController();
   res.on('close', () => {
@@ -31,7 +45,7 @@ export async function generate(req, res) {
   try {
     const studySet = useMock
       ? await generateMockStudySet(parsedBody.data.text, { scenario, signal: controller.signal })
-      : await generateStudySet(parsedBody.data.text, { signal: controller.signal });
+      : await provider(parsedBody.data.text, { signal: controller.signal });
 
     return res.json(studySet);
   } catch (err) {

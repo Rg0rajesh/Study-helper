@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const client = axios.create({ baseURL: '/api' });
+// In dev, Vite's proxy forwards '/api' to localhost:5000 (see vite.config.js).
+// In production the client and server are on different domains (Vercel + Render),
+// so there's no proxy — VITE_API_URL must point at the deployed server directly.
+const baseURL = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '/api';
+const client = axios.create({ baseURL });
 
 export class ApiError extends Error {
   constructor(code, message) {
